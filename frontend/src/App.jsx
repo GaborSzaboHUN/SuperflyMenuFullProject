@@ -89,6 +89,23 @@ const App = () => {
 
 
 
+    // - - - - - - VALIDATE PRODUCT DATA
+
+    const validateProductData = (item) => {
+        if (!item.name.hu?.trim() || !item.name.en?.trim()) {
+            alert("A név mező nem lehet üres egyik nyelven sem!");
+            return false;
+        }
+
+        if (item.price === '' || isNaN(item.price) || item.price < 0) {
+            alert("Az ár mező nem lehet üres, és csak pozitív számot tartalmazhat!");
+            return false;
+        }
+
+        return true;
+    }
+
+
     // - - - - - - START / END EDITING
     const startEditing = (item) => {
         setEditingItemId(item.id);
@@ -101,10 +118,7 @@ const App = () => {
     }
 
     const handleSave = async (categoryId) => {
-        if(draft.price === '' || isNaN(draft.price) || draft.price < 0) {
-            alert("Az ár mező nem lehet üres, és csak pozitív számot tartalmazhat!");
-            return;
-        }
+        if(!validateProductData(draft)) return;
 
         try {
             await sendAdminRequest(
@@ -173,10 +187,7 @@ const App = () => {
 
 
     const handleAddNewProduct = async (categoryId, newItem) => {
-        if(newItem.price === '' || isNaN(newItem.price) || newItem.price < 0) {
-            alert("Az ár mező nem lehet üres, és csak pozitív számot tartalmazhat!");
-            return;
-        }
+        if (!validateProductData(newItem)) return;
 
         try {
             await sendAdminRequest(
