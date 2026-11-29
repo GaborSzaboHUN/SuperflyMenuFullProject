@@ -117,6 +117,11 @@ const App = () => {
         setDraft(null);
     }
 
+    const startAdding = (categoryId) => {
+        endEditing();
+        setAddingCategoryId(categoryId);
+    }
+
     const handleSave = async (categoryId) => {
         if(!validateProductData(draft)) return;
 
@@ -274,7 +279,7 @@ const App = () => {
                         ) : (
                             <button 
                                 type="button"
-                                onClick={() => setAddingCategoryId(category.id)}
+                                onClick={() => startAdding(category.id)}
                             >
                                 + Új tétel
                             </button>
