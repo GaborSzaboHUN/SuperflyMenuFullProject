@@ -108,6 +108,7 @@ const App = () => {
 
     // - - - - - - START / END EDITING
     const startEditing = (item) => {
+        setAddingCategoryId(null);
         setEditingItemId(item.id);
         setDraft({...item});
     }
