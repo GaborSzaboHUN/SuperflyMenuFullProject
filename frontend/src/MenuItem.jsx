@@ -1,4 +1,5 @@
 import React from "react";
+import ItemFields from "./ItemFields";
 
 const MenuItem = ({
     item,
@@ -16,45 +17,12 @@ const MenuItem = ({
 
     return (
         <li>
-            <label htmlFor={`${item.id}-name-hu`}>Név (HU)</label>
-            <input
-                id={`${item.id}-name-hu`}
-                type="text"
-                value={valueSource.name.hu}
+            <ItemFields 
+                idPrefix={item.id}
+                values={valueSource}
                 readOnly={!isEdited}
-                onChange={(e) => handleTextChange(e, 'name', 'hu')}
-            />
-            <label htmlFor={`${item.id}-name-en`}>Név (EN)</label>
-            <input
-                id={`${item.id}-name-en`}
-                type="text"
-                value={valueSource.name.en}
-                readOnly={!isEdited}
-                onChange={(e) => handleTextChange(e, 'name', 'en')}
-            />
-            <label htmlFor={`${item.id}-varieties-hu`}>Variációk (HU)</label>
-            <input
-                id={`${item.id}-varieties-hu`}
-                type="text"
-                value={valueSource.varieties.hu}
-                readOnly={!isEdited}
-                onChange={(e) => handleTextChange(e, 'varieties', 'hu')}
-            />
-            <label htmlFor={`${item.id}-varieties-en`}>Variációk (EN)</label>
-            <input
-                id={`${item.id}-varieties-en`}
-                type="text"
-                value={valueSource.varieties.en}
-                readOnly={!isEdited}
-                onChange={(e) => handleTextChange(e, 'varieties', 'en')}
-            />
-            <label htmlFor={`${item.id}-price`}>Ár</label>
-            <input
-                id={`${item.id}-price`}
-                type="number"
-                value={valueSource.price}
-                readOnly={!isEdited}
-                onChange={handlePriceChange}
+                handleTextChange={handleTextChange}
+                handlePriceChange={handlePriceChange}
             />
             <button 
                 type="button" 

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import ItemFields from "./ItemFields";
 
 const NewItemForm = ({ onCancel, onAddItem }) => {
     const [newItem, setNewItem] = useState({
@@ -24,46 +25,17 @@ const NewItemForm = ({ onCancel, onAddItem }) => {
             price: e.target.value.length > 0 ? parseInt(e.target.value) : ''
         });
     }
-    console.log(newItem);
 
     return (
         <>
             <p>Új tétel:</p>
 
-            <label htmlFor={`new-name-hu`}>Név (HU)</label>
-            <input
-                id={`new-name-hu`}
-                type="text"
-                value={newItem.name.hu}
-                onChange={(e) => handleTextChange(e, 'name', 'hu')}
-            />
-            <label htmlFor={`new-name-en`}>Név (EN)</label>
-            <input
-                id={`new-name-en`}
-                type="text"
-                value={newItem.name.en}
-                onChange={(e) => handleTextChange(e, 'name', 'en')}
-            />
-            <label htmlFor={`new-varieties-hu`}>Variációk (HU)</label>
-            <input
-                id={`new-varieties-hu`}
-                type="text"
-                value={newItem.varieties.hu}
-                onChange={(e) => handleTextChange(e, 'varieties', 'hu')}
-            />
-            <label htmlFor={`new-varieties-en`}>Variációk (EN)</label>
-            <input
-                id={`new-varieties-en`}
-                type="text"
-                value={newItem.varieties.en}
-                onChange={(e) => handleTextChange(e, 'varieties', 'en')}
-            />
-            <label htmlFor={`new-price`}>Ár</label>
-            <input
-                id={`new-price`}
-                type="number"
-                value={newItem.price}
-                onChange={handlePriceChange}
+            <ItemFields 
+                idPrefix="new"
+                values={newItem}
+                readOnly={false}
+                handleTextChange={handleTextChange}
+                handlePriceChange={handlePriceChange}
             />
 
             <button 
