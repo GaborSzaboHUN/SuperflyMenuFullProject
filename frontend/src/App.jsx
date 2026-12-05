@@ -88,6 +88,19 @@ const App = () => {
     };
 
 
+    const showMessage = (text) => {
+        const message = {
+            id: Date.now(),
+            text: text
+        }
+
+        setMessages( prevMessages => [message, ...prevMessages]);
+
+        setTimeout(() => {
+            setMessages(prevMessages => prevMessages.filter(msg => msg.id !== message.id));
+        }, 3000); 
+    }
+
 
     // - - - - - - VALIDATE PRODUCT DATA
 
@@ -133,6 +146,7 @@ const App = () => {
                 draft
             );
     
+            showMessage(`${draft.name.hu} mentve.`);
             endEditing();
             fetchMenu();
         } catch (error) {
@@ -171,18 +185,10 @@ const App = () => {
             )
             fetchMenu();
 
-            const message = {
-                id: Date.now(),
-                text: item.visible 
-                    ? `${item.name.hu} elrejtve.` 
-                    : `${item.name.hu} megjelenítve.`
-            }
-
-            setMessages( prevMessages => [message, ...prevMessages]);
-
-            setTimeout(() => {
-                setMessages(prevMessages => prevMessages.filter(msg => msg.id !== message.id));
-            }, 3000); 
+            showMessage(item.visible 
+                ? `${item.name.hu} elrejtve.` 
+                : `${item.name.hu} megjelenítve.`
+            )
 
         } catch (error) {
             console.error("Hiba a láthatóság váltásakor:", error.message);
@@ -204,16 +210,8 @@ const App = () => {
             fetchMenu();
             setAddingCategoryId(null);
 
-            const message = {
-                id: Date.now(),
-                text: `${newItem.name.hu} hozzáadva.` 
-            }
 
-            setMessages( prevMessages => [message, ...prevMessages]);
-
-            setTimeout(() => {
-                setMessages(prevMessages => prevMessages.filter(msg => msg.id !== message.id));
-            }, 3000); 
+            showMessage(`${newItem.name.hu} hozzáadva.`);
 
         } catch (error) {
             console.error("Hiba az új tétel hozzáadásakor:", error.message);
