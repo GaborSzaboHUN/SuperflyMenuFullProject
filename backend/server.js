@@ -131,6 +131,13 @@ app.patch('/api/categories/:categoryId/items/:itemId', authenticateAdmin, (req, 
         return res.status(404).json({ message: 'Item not found' });
     }
 
+    const updatedItem = { ...item, ...req.body };
+    const error = validateItem(updatedItem);
+
+    if (error) {
+        res.status(400).json({ message: error });
+        return;
+    }
     // Overwrite the fields sent in the body, but never let the ID change
     Object.assign(item, req.body, { id: item.id });
     writeData(menu);
