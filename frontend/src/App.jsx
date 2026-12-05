@@ -88,6 +88,9 @@ const App = () => {
     };
 
 
+
+    // - - - - - - SHOW A TEMPORARY MESSAGE (e.g. "Item saved" or "Item hidden")
+
     const showMessage = (text) => {
         const message = {
             id: Date.now(),
@@ -100,6 +103,7 @@ const App = () => {
             setMessages(prevMessages => prevMessages.filter(msg => msg.id !== message.id));
         }, 3000); 
     }
+
 
 
     // - - - - - - VALIDATE PRODUCT DATA
@@ -119,7 +123,8 @@ const App = () => {
     }
 
 
-    // - - - - - - START / END EDITING
+
+    // - - - - - - START / END EDITING 
     const startEditing = (item) => {
         setAddingCategoryId(null);
         setEditingItemId(item.id);
@@ -157,6 +162,8 @@ const App = () => {
 
 
 
+    // - - - - - - HANDLE INPUT CHANGES FOR DRAFT ITEM
+
     const handlePriceChange = (e) => {
         setDraft({
             ...draft, 
@@ -176,6 +183,8 @@ const App = () => {
 
 
 
+    // - - - - - - TOGGLE ITEM VISIBILITY
+
     const handleToggleVisible = async (categoryId, item) => {
         try {
             await sendAdminRequest(
@@ -184,7 +193,8 @@ const App = () => {
                 { visible: !item.visible }
             )
             fetchMenu();
-
+            endEditing();
+            
             showMessage(item.visible 
                 ? `${item.name.hu} elrejtve.` 
                 : `${item.name.hu} megjelenítve.`
@@ -198,6 +208,36 @@ const App = () => {
 
 
 
+    // - - - - - - HANDLE DELETING AN ITEM
+
+    const handleDeleteItem = async (categoryId, item) => {
+        try {
+            const answer = confirm(
+                `Biztosan törlöd a következő tételt?\n${item.name.hu}`
+            );
+
+            if (!answer) return;
+
+            endEditing();
+            
+            await sendAdminRequest(
+                "DELETE",
+                `/api/categories/${categoryId}/items/${item.id}`
+            )
+
+            fetchMenu();
+            showMessage(`${item.name.hu} törölve.`)
+            
+        } catch (error) {
+            console.error("Hiba a tétel törlésekor:", error.message);
+            alert("Nem sikerült törölni a tételt. Ha régen jelentkeztél be, lépj ki és be újra.");
+        }
+    }
+
+
+
+    // - - - - - - HANDLE ADDING A NEW PRODUCT
+
     const handleAddNewProduct = async (categoryId, newItem) => {
         if (!validateProductData(newItem)) return;
 
@@ -210,7 +250,6 @@ const App = () => {
             fetchMenu();
             setAddingCategoryId(null);
 
-
             showMessage(`${newItem.name.hu} hozzáadva.`);
 
         } catch (error) {
@@ -220,7 +259,9 @@ const App = () => {
     }
 
 
+
     // - - - - - - RENDERING THE LOGIN COMPONENT IF NOT ADMIN
+
     if (!isAdmin) {
         return <Login onLoginSuccess={handleLoginSuccess} />;
     }
@@ -228,6 +269,7 @@ const App = () => {
 
 
     // - - - - - - RENDERING THE ADMIN PANEL WITH MENU CATEGORIES AND ITEMS
+
     return (
         <main>
             {/* - - - - - - HEADER SECTION */}
@@ -264,6 +306,7 @@ const App = () => {
                                     startEditing={startEditing}
                                     handleSave={() => handleSave(category.id)}
                                     handleToggleVisible={() => handleToggleVisible(category.id, item)}
+                                    handleDelete={() => handleDeleteItem(category.id, item)}
                                 />
                             )
                         })}

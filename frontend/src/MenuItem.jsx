@@ -9,6 +9,7 @@ const MenuItem = ({
     startEditing,
     handleSave,
     handleToggleVisible,
+    handleDelete,
 }) => {
     const isEdited = editingItemId === item.id;
     const valueSource = isEdited ? draft : item;
@@ -69,6 +70,13 @@ const MenuItem = ({
                 disabled={isEdited}
             >
                 {item.visible ? 'Elrejtés' : 'Megjelenítés'}
+            </button>
+            <button 
+                type="button" 
+                onClick={() => handleDelete()}
+                disabled={isEdited}
+            >
+                Törlés
             </button>
         </li>
     );
