@@ -276,7 +276,7 @@ const App = () => {
             {/* - - - - - - HEADER SECTION */}
             <header className="navbar sticky-top border-bottom px-lg-4 bg-white">
                 <span className="navbar-brand fw-semibold">SkyLounge Admin</span>
-                <div className="d-flex align-items-center gap-2">
+                <div className="d-flex align-items-center gap-4">
                     <span className="text-secondary small">Szia, <strong>{user?.name}</strong>!</span>
                     <button
                         onClick={handleLogout}

@@ -29,27 +29,37 @@ const MenuItem = ({
                 </div>
             </div>
             <div className="col-12 col-md-auto d-flex flex-md-column flex-lg-row gap-2">
-                <button 
-                    type="button" 
+                <button
+                    className={`btn flex-fill ${isEdited ? "btn-success" : "btn-primary"}`}
+                    type="button"
+                    title={isEdited ? "Mentés" : "Szerkesztés"}
+                    aria-label={isEdited ? "Mentés" : "Szerkesztés"}
                     onClick={() => { isEdited 
                         ? handleSave() 
-                        : startEditing(item) }}>{isEdited 
-                            ? 'Mentés' 
-                            : 'Szerkesztés'}
+                        : startEditing(item) }}>{<i className={isEdited ? "bi bi-check-lg" : "bi bi-pencil"}></i>}
                 </button>
-                <button 
+                <button
+                    className={`btn flex-fill ${item.visible ? "btn-warning" : "btn-light"}`}
                     type="button" 
+                    title={item.visible ? "Elrejtés" : "Megjelenítés"}
+                    aria-label={item.visible ? "Elrejtés" : "Megjelenítés"}
                     onClick={() => handleToggleVisible()}
                     disabled={isEdited}
                 >
-                    {item.visible ? 'Elrejtés' : 'Megjelenítés'}
+                    {item.visible 
+                        ? <i className="bi bi-eye-slash"></i>
+                        : <i className="bi bi-eye"></i>
+                    }
                 </button>
-                <button 
+                <button
+                    className="btn btn-danger flex-fill"
                     type="button" 
+                    title="Törlés"
+                    aria-label="Törlés"
                     onClick={() => handleDelete()}
                     disabled={isEdited}
                 >
-                    Törlés
+                    <i className="bi bi-trash"></i>
                 </button>
             </div>
         </li>
