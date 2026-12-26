@@ -273,10 +273,20 @@ const App = () => {
     return (
         <main>
             {/* - - - - - - HEADER SECTION */}
-            <header>
-                <h1>SkyLounge - ADMIN</h1>
-                <p>Szia, <strong>{user?.name}</strong>!</p>
-                <button onClick={handleLogout}>Kijelentkezés</button>
+            <header className="navbar bg-white border-bottom px-3">
+                <span className="navbar-brand fw-semibold">SkyLounge Admin</span>
+                <div className="d-flex align-items-center gap-2">
+                    <span className="text-secondary small">Szia, <strong>{user?.name}</strong>!</span>
+                    <button
+                        onClick={handleLogout}
+                        className="btn btn-light"
+                        title="Kijelentkezés"
+                        aria-label="Kijelentkezés"
+                        type="button"
+                    >
+                        <i className="bi bi-box-arrow-right"></i>
+                    </button>
+                </div>
             </header>
 
             {/* - - - - - - VISIBILITY CHANGE */}
