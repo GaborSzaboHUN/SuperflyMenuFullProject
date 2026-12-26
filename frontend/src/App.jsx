@@ -271,9 +271,10 @@ const App = () => {
     // - - - - - - RENDERING THE ADMIN PANEL WITH MENU CATEGORIES AND ITEMS
 
     return (
-        <main>
+        <main className="bg-body-tertiary min-vh-100">
+
             {/* - - - - - - HEADER SECTION */}
-            <header className="navbar bg-white border-bottom px-3">
+            <header className="navbar sticky-top border-bottom px-lg-4 bg-white">
                 <span className="navbar-brand fw-semibold">SkyLounge Admin</span>
                 <div className="d-flex align-items-center gap-2">
                     <span className="text-secondary small">Szia, <strong>{user?.name}</strong>!</span>
@@ -289,57 +290,66 @@ const App = () => {
                 </div>
             </header>
 
-            {/* - - - - - - VISIBILITY CHANGE */}
-            {messages.map(message => (
-                <p key={message.id}>{message.text}</p>
-            ))}
+            <div className="container-fluid py-4 px-lg-4">
+                {/* - - - - - - VISIBILITY CHANGE */}
+                {messages.map(message => (
+                    <p key={message.id}>{message.text}</p>
+                ))}
 
-            {/* - - - - - - LOADING */}
-            {loading && <p>Betöltés...</p>}
+                {/* - - - - - - LOADING */}
+                {loading && <p>Betöltés...</p>}
 
-            {/* - - - - - - CATEGORIES AND ITEMS LIST */}
-            {!loading && categories.map((category) => (
-                <section key={category.id}>
+                {/* - - - - - - CATEGORIES AND ITEMS LIST */}
+                {!loading && categories.map((category) => (
+                    <section 
+                        key={category.id}
+                        className="card border-0 shadow-sm mb-4"
+                    >
+                        <div className="card-body">
+                            <div className="d-flex align-items-baseline gap-2 mb-3">
+                                <h2 className="h5 mb-0">{category.name.hu} ({category.name.en})</h2>
+                                <span className="small text-secondary">{category.items.length} tétel</span>
+                            </div>
+                            <ul className="list-unstyled mb-0">
+                                {category.items.map((item) => {
+                                    
+                                    return (
+                                        <MenuItem 
+                                            key={item.id}
+                                            item={item}
+                                            draft={draft}
+                                            editingItemId={editingItemId}
+                                            handleTextChange={handleTextChange}
+                                            handlePriceChange={handlePriceChange}
+                                            startEditing={startEditing}
+                                            handleSave={() => handleSave(category.id)}
+                                            handleToggleVisible={() => handleToggleVisible(category.id, item)}
+                                            handleDelete={() => handleDeleteItem(category.id, item)}
+                                        />
+                                    )
+                                })}
+                            </ul>
 
-                    <h2>{category.name.hu} ({category.name.en})</h2>
-                    <ul>
-                        {category.items.map((item) => {
+                            {
+                                addingCategoryId === category.id ? (
+                                    <NewItemForm
+                                    onCancel={() => setAddingCategoryId(null)}
+                                    onAddItem={(item) => handleAddNewProduct(category.id, item)}
+                                    />
+                                ) : (
+                                    <button 
+                                    type="button"
+                                    onClick={() => startAdding(category.id)}
+                                    >
+                                        + Új tétel
+                                    </button>
+                                )
+                            }
+                        </div>
 
-                            return (
-                                <MenuItem 
-                                    key={item.id}
-                                    item={item}
-                                    draft={draft}
-                                    editingItemId={editingItemId}
-                                    handleTextChange={handleTextChange}
-                                    handlePriceChange={handlePriceChange}
-                                    startEditing={startEditing}
-                                    handleSave={() => handleSave(category.id)}
-                                    handleToggleVisible={() => handleToggleVisible(category.id, item)}
-                                    handleDelete={() => handleDeleteItem(category.id, item)}
-                                />
-                            )
-                        })}
-                    </ul>
-
-                    {
-                        addingCategoryId === category.id ? (
-                            <NewItemForm
-                                onCancel={() => setAddingCategoryId(null)}
-                                onAddItem={(item) => handleAddNewProduct(category.id, item)}
-                            />
-                        ) : (
-                            <button 
-                                type="button"
-                                onClick={() => startAdding(category.id)}
-                            >
-                                + Új tétel
-                            </button>
-                        )
-                    }
-
-                </section>
-            ))}
+                    </section>
+                ))}
+            </div>
         </main>
     );
 };
