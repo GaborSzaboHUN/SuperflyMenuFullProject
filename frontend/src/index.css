@@ -1,0 +1,22 @@
+.field{
+    position: relative;
+}
+
+.field label{
+    position: absolute;
+    top: 0;
+    transform: translateY(-50%);
+    left: .5rem;
+
+    padding: 0 .25rem;
+
+    font-size: 11px;
+    line-height: 1;
+    color: var(--bs-tertiary-color);
+
+    background-color: var(--bs-body-bg);
+}
+
+.field:focus-within label {
+    color: var(--bs-primary);
+}

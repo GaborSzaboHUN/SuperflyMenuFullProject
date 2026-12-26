@@ -16,9 +16,9 @@ const MenuItem = ({
     const valueSource = isEdited ? draft : item;
 
     return (
-        <li className="row g-2 align-items-center py-2 border-bottom">
+        <li className="row g-2 align-items-center py-3 border-bottom">
             <div className="col-12 col-md">
-                <div className="row g-2">
+                <div className="row gx-2 gy-3">
                     <ItemFields 
                         idPrefix={item.id}
                         values={valueSource}

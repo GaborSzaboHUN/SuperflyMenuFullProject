@@ -274,7 +274,7 @@ const App = () => {
         <main className="bg-body-tertiary min-vh-100">
 
             {/* - - - - - - HEADER SECTION */}
-            <header className="navbar sticky-top border-bottom px-lg-4 bg-white">
+            <header className="navbar sticky-top border-bottom px-lg-4 px-3 bg-white">
                 <span className="navbar-brand fw-semibold">SkyLounge Admin</span>
                 <div className="d-flex align-items-center gap-4">
                     <span className="text-secondary small">Szia, <strong>{user?.name}</strong>!</span>
@@ -308,7 +308,7 @@ const App = () => {
                         <div className="card-body">
                             <div className="d-flex align-items-baseline gap-2 mb-3">
                                 <h2 className="h5 mb-0">{category.name.hu} ({category.name.en})</h2>
-                                <span className="small text-secondary">{category.items.length} tétel</span>
+                                <span className="small text-secondary text-nowrap">{category.items.length} tétel</span>
                             </div>
                             <ul className="list-unstyled mb-0">
                                 {category.items.map((item) => {
