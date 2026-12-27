@@ -1,4 +1,3 @@
-import React from "react";
 import { GoogleLogin, googleLogout } from "@react-oauth/google";
 
 // .env:   VITE_ADMIN_EMAILS=first@gmail.com,second@gmail.com   (one string)

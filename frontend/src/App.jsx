@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Login from "./Login";
 import MenuItem from "./MenuItem";
 import NewItemForm from "./NewItemForm";

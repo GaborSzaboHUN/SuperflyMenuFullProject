@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import ItemFields from "./ItemFields";
 
 const NewItemForm = ({ onCancel, onAddItem }) => {

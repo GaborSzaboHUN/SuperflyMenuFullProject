@@ -1,5 +1,3 @@
-import React from "react";
-
 const ItemFields = ({ idPrefix, values, readOnly, handleTextChange, handlePriceChange }) => {
     return (
         <>
