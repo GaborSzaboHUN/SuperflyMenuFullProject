@@ -13,6 +13,7 @@ const App = () => {
     const [draft, setDraft] = useState(null);
     const [messages, setMessages] = useState([]);
     const [addingCategoryId, setAddingCategoryId] = useState(null);
+    const [activeCategoryId, setActiveCategoryId] = useState(null);
 
 
 
@@ -260,6 +261,26 @@ const App = () => {
 
 
 
+    // - - - - - - OBSERVER FOR ACTIVE CATEGORY HIGHLIGHTING
+
+    useEffect(() => {
+        const sections = document.querySelectorAll("section.card");
+    
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    setActiveCategoryId(entry.target.id.replace("category-", ""));
+                }
+            });
+        }, { rootMargin: "-30% 0px -60% 0px" });
+    
+        sections.forEach((section) => observer.observe(section));
+    
+        return () => observer.disconnect();
+    }, [categories]);
+
+
+
     // - - - - - - RENDERING THE LOGIN COMPONENT IF NOT ADMIN
 
     if (!isAdmin) {
@@ -276,17 +297,25 @@ const App = () => {
             {/* - - - - - - HEADER SECTION */}
             <header className="navbar sticky-top border-bottom px-lg-4 px-3 bg-white">
                 <span className="navbar-brand fw-semibold">SkyLounge Admin</span>
+    
                 <nav className="col-12 col-lg-auto order-last order-lg-0">
                     <ul className="navbar-nav flex-row gap-3 flex-nowrap overflow-x-auto">
                         {categories.map((category) => (
                             <li key={category.id} className="nav-item">
-                                <a className="nav-link text-nowrap" href={`#category-${category.id}`}>
+                                <a
+                                    className={`nav-link text-nowrap ${activeCategoryId === category.id ? "active" : ""}`}
+                                    href={`#category-${category.id}`}
+                                    data-text={category.name.hu}
+                                    aria-current={activeCategoryId === category.id ? "true" : undefined}
+                                    onClick={() => setActiveCategoryId(category.id)}
+                                >
                                     {category.name.hu}
                                 </a>
                             </li>
                         ))}
                     </ul>
                 </nav>
+    
                 <div className="d-flex align-items-center gap-4">
                     <span className="text-secondary small">Szia, <strong>{user?.name}</strong>!</span>
                     <button
