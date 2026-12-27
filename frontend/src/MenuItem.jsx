@@ -16,7 +16,7 @@ const MenuItem = ({
     const valueSource = isEdited ? draft : item;
 
     return (
-        <li className="row g-2 align-items-center py-3 border-bottom">
+        <li className="row g-2 align-items-center mt-0 pt-2 pb-3">
             <div className="col-12 col-md">
                 <div className="row gx-2 gy-3">
                     <ItemFields 
@@ -28,7 +28,7 @@ const MenuItem = ({
                     />
                 </div>
             </div>
-            <div className="col-12 col-md-auto d-flex flex-md-column flex-lg-row gap-2">
+            <div className="col-12 col-md-auto d-flex flex-md-column flex-lg-row align-self-start align-self-lg-center column-gap-2 row-gap-3">
                 <button
                     className={`btn flex-fill ${isEdited ? "btn-success" : "btn-primary"}`}
                     type="button"

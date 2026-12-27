@@ -1,3 +1,7 @@
+section.card {
+    scroll-margin-top: 5rem;
+}
+
 .field{
     position: relative;
 }
@@ -19,4 +23,35 @@
 
 .field:focus-within label {
     color: var(--bs-primary);
+}
+
+.btn-circle {
+    width: 2.375rem;
+    height: 2.375rem;
+    padding: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.field textarea {
+    field-sizing: content;
+    resize: none;
+}
+
+.item-list > li + li {
+    border-top: var(--bs-border-width) solid var(--bs-border-color);
+}
+
+.field .form-control::placeholder {
+    font-size: .75rem;
+    line-height: 1.5rem;
+    color: rgba(var(--bs-body-color-rgb), .2);
+}
+
+@media (max-width: 991.98px) {
+    section.card {
+        scroll-margin-top: 7.5rem;
+    }
 }

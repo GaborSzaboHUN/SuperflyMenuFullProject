@@ -3,7 +3,7 @@ import React from "react";
 const ItemFields = ({ idPrefix, values, readOnly, handleTextChange, handlePriceChange }) => {
     return (
         <>
-            <div className="col-12 col-lg">
+            <div className="col-12 col-lg col-xl-2">
                 <div className="field">
                     <label
                         htmlFor={`${idPrefix}-name-hu`}
@@ -17,11 +17,12 @@ const ItemFields = ({ idPrefix, values, readOnly, handleTextChange, handlePriceC
                         value={values.name.hu}
                         readOnly={readOnly}
                         className="form-control"
+                        placeholder="pl. Szendvics"
                         onChange={(e) => handleTextChange(e, 'name', 'hu')}
                     />
                 </div>
             </div>
-            <div className="col-12 col-lg">
+            <div className="col-12 col-lg col-xl-2">
                 <div className="field">
                     <label
                         htmlFor={`${idPrefix}-name-en`}
@@ -35,6 +36,7 @@ const ItemFields = ({ idPrefix, values, readOnly, handleTextChange, handlePriceC
                         value={values.name.en}
                         readOnly={readOnly}
                         className="form-control"
+                        placeholder="e.g. Sandwich"
                         onChange={(e) => handleTextChange(e, 'name', 'en')}
                     />
                 </div>
@@ -47,12 +49,13 @@ const ItemFields = ({ idPrefix, values, readOnly, handleTextChange, handlePriceC
                     >
                         Variációk (HU)
                     </label>
-                    <input
+                    <textarea
                         id={`${idPrefix}-varieties-hu`}
-                        type="text"
                         value={values.varieties.hu}
+                        rows={1}
                         readOnly={readOnly}
                         className="form-control"
+                        placeholder="pl. Kicsi, Közepes, Nagy"
                         onChange={(e) => handleTextChange(e, 'varieties', 'hu')}
                     />
                 </div>
@@ -65,17 +68,18 @@ const ItemFields = ({ idPrefix, values, readOnly, handleTextChange, handlePriceC
                     >
                         Variációk (EN)
                     </label>
-                    <input
+                    <textarea
                         id={`${idPrefix}-varieties-en`}
-                        type="text"
                         value={values.varieties.en}
+                        rows={1}
                         readOnly={readOnly}
                         className="form-control"
+                        placeholder="e.g. Small, Medium, Large"
                         onChange={(e) => handleTextChange(e, 'varieties', 'en')}
                     />
                 </div>
             </div>
-            <div className="col-12 col-lg">
+            <div className="col-12 col-lg-2 col-xl-1">
                 <div className="field">
                     <label
                         htmlFor={`${idPrefix}-price`}
@@ -89,6 +93,7 @@ const ItemFields = ({ idPrefix, values, readOnly, handleTextChange, handlePriceC
                         value={values.price}
                         readOnly={readOnly}
                         className="form-control"
+                        placeholder="pl. 1200"
                         onChange={handlePriceChange}
                     />
                 </div>

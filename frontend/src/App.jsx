@@ -276,6 +276,17 @@ const App = () => {
             {/* - - - - - - HEADER SECTION */}
             <header className="navbar sticky-top border-bottom px-lg-4 px-3 bg-white">
                 <span className="navbar-brand fw-semibold">SkyLounge Admin</span>
+                <nav className="col-12 col-lg-auto order-last order-lg-0">
+                    <ul className="navbar-nav flex-row gap-3 flex-nowrap overflow-x-auto">
+                        {categories.map((category) => (
+                            <li key={category.id} className="nav-item">
+                                <a className="nav-link text-nowrap" href={`#category-${category.id}`}>
+                                    {category.name.hu}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
                 <div className="d-flex align-items-center gap-4">
                     <span className="text-secondary small">Szia, <strong>{user?.name}</strong>!</span>
                     <button
@@ -292,9 +303,18 @@ const App = () => {
 
             <div className="container-fluid py-4 px-lg-4">
                 {/* - - - - - - VISIBILITY CHANGE */}
-                {messages.map(message => (
-                    <p key={message.id}>{message.text}</p>
-                ))}
+                <div className="toast-container position-fixed top-0 end-0 p-2 mt-5">
+                    {messages.map(message => (
+                        <div 
+                            key={message.id}
+                            role="status"
+                            className="toast show bg-success-subtle text-success-emphasis border-0 shadow-sm mb-2"
+                        >
+                            <div className="toast-body py-2">{message.text}</div>
+                        </div>
+                    ))}
+                </div>
+                    
 
                 {/* - - - - - - LOADING */}
                 {loading && <p>Betöltés...</p>}
@@ -303,14 +323,29 @@ const App = () => {
                 {!loading && categories.map((category) => (
                     <section 
                         key={category.id}
+                        id={`category-${category.id}`}
                         className="card border-0 shadow-sm mb-4"
                     >
                         <div className="card-body">
-                            <div className="d-flex align-items-baseline gap-2 mb-3">
-                                <h2 className="h5 mb-0">{category.name.hu} ({category.name.en})</h2>
-                                <span className="small text-secondary text-nowrap">{category.items.length} tétel</span>
+                            <div className="d-flex justify-content-between align-items-center mb-3">
+                                <div className="d-flex align-items-baseline gap-2">
+                                    <h2 className="h5 mb-0">{category.name.hu} ({category.name.en})</h2>
+                                    <span className="small text-secondary text-nowrap">{category.items.length} tétel</span>
+                                </div>
+                                
+                                <button
+                                    title="Új tétel"
+                                    aria-label="Új tétel"
+                                    className="btn btn-outline-primary btn-circle border-2 rounded-circle"
+                                    type="button"
+                                    onClick={() => startAdding(category.id)}
+                                    disabled={addingCategoryId === category.id}
+                                >
+                                    <i className="bi bi-plus-lg"></i>
+                                </button>
+                                
                             </div>
-                            <ul className="list-unstyled mb-0">
+                            <ul className="list-unstyled mb-0 item-list">
                                 {category.items.map((item) => {
                                     
                                     return (
@@ -331,18 +366,11 @@ const App = () => {
                             </ul>
 
                             {
-                                addingCategoryId === category.id ? (
+                                addingCategoryId === category.id && (
                                     <NewItemForm
                                     onCancel={() => setAddingCategoryId(null)}
                                     onAddItem={(item) => handleAddNewProduct(category.id, item)}
                                     />
-                                ) : (
-                                    <button 
-                                    type="button"
-                                    onClick={() => startAdding(category.id)}
-                                    >
-                                        + Új tétel
-                                    </button>
                                 )
                             }
                         </div>

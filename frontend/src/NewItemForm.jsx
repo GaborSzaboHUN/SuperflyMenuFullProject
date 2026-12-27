@@ -27,28 +27,42 @@ const NewItemForm = ({ onCancel, onAddItem }) => {
     }
 
     return (
-        <>
-            <p>Új tétel:</p>
+        <div className="border-top border-primary-subtle pt-3">
+            <p className="h6 mb-0">Új tétel:</p>
 
-            <ItemFields 
-                idPrefix="new"
-                values={newItem}
-                readOnly={false}
-                handleTextChange={handleTextChange}
-                handlePriceChange={handlePriceChange}
-            />
+            <div className="row g-2 align-items-center py-3">
+                <div className="col-12 col-md">
+                    <div className="row gx-2 gy-3">
+                        <ItemFields 
+                            idPrefix="new"
+                            values={newItem}
+                            readOnly={false}
+                            handleTextChange={handleTextChange}
+                            handlePriceChange={handlePriceChange}
+                        />
+                    </div>
+                </div>
+                <div className="col-12 col-md-auto d-flex flex-md-column flex-lg-row align-self-start align-self-lg-center column-gap-2 row-gap-3">
+                    <button
+                        className="btn btn-success flex-fill"
+                        type="button"
+                        title="Hozzáadás"
+                        aria-label="Hozzáadás"
+                        onClick={() => onAddItem(newItem)}>
+                            <i className="bi bi-check-lg"></i>
+                    </button>
+                    <button
+                        className="btn btn-danger flex-fill"
+                        type="button"
+                        title="Mégse"
+                        aria-label="Mégse"
+                        onClick={onCancel}>
+                            <i className="bi bi-x-lg"></i>
+                    </button>
+                </div>
+            </div>
 
-            <button 
-                type="button"
-                onClick={() => onAddItem(newItem)}>
-                    Hozzáadás
-            </button>
-            <button 
-                type="button"
-                onClick={onCancel}>
-                    Mégse
-            </button>
-        </>
+        </div>
     );
 }
 
