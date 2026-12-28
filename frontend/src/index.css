@@ -67,6 +67,15 @@ section.card {
     font-weight: 600;
 }
 
+.login-card {
+    max-width: 400px;
+}
+
+.login-logo{
+    width: 100px;
+    aspect-ratio: 1;
+}
+
 @media (max-width: 991.98px) {
     section.card {
         scroll-margin-top: 7.5rem;
