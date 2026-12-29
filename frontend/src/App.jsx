@@ -1,7 +1,12 @@
 import { useState, useEffect } from "react";
-import Login from "./Login";
+import { onAuthStateChanged, signOut } from "firebase/auth";
+import { auth } from "./firebase";
+import Login, { ADMIN_EMAILS } from "./Login";
 import MenuItem from "./MenuItem";
 import NewItemForm from "./NewItemForm";
+
+import { doc, setDoc, getDoc } from "firebase/firestore";
+import { db } from "./firebase";
 
 const App = () => {
     const [user, setUser] = useState(null);
@@ -14,6 +19,7 @@ const App = () => {
     const [messages, setMessages] = useState([]);
     const [addingCategoryId, setAddingCategoryId] = useState(null);
     const [activeCategoryId, setActiveCategoryId] = useState(null);
+    const [authLoading, setAuthLoading] = useState(true);
 
 
 
@@ -22,8 +28,10 @@ const App = () => {
     const fetchMenu = async () => {
         setLoading(true);
         try {
-            const response = await fetch("http://localhost:5050/api/menu");
-            const data = await response.json();
+            //const response = await fetch("http://localhost:5050/api/menu");
+            //const data = await response.json();
+            const snapshot = await getDoc(doc(db, "menus", "skylounge"));
+            const data = snapshot.data();
             setCategories(data.categories || []);
         } catch (error) {
             console.error("Hiba a menü betöltésekor:", error);
@@ -67,21 +75,28 @@ const App = () => {
 
 
 
-    // - - - - - - LOGIN COMPONENT - SUCCESS HANDLER
-    const handleLoginSuccess = (userData, googleToken) => {
-        setUser(userData);
-        setToken(googleToken);
-        setIsAdmin(true);
-    };
+    useEffect(() => {
+        const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+            if (firebaseUser && ADMIN_EMAILS.includes(firebaseUser.email)) {
+                setUser(firebaseUser);
+                setIsAdmin(true);
+            } else {
+                setUser(null);
+                setIsAdmin(false);
+            }
+            setAuthLoading(false);
+        });
+    
+        return () => unsubscribe();
+    }, []);
 
 
 
     // - - - - - - LOGOUT HANDLER
-    const handleLogout = () => {
-        setUser(null);
-        setToken(null);
-        setIsAdmin(false);
+    const handleLogout = async () => {
+        await signOut(auth);
         setCategories([]);
+        setToken(null);
         setEditingItemId(null);
         setDraft(null);
         setMessages([]);
@@ -283,8 +298,12 @@ const App = () => {
 
     // - - - - - - RENDERING THE LOGIN COMPONENT IF NOT ADMIN
 
+    if (authLoading) {
+        return <p className="text-center mt-5 alert alert-info container-md px-4" role="alert">Betöltés...</p>;
+    }
+
     if (!isAdmin) {
-        return <Login onLoginSuccess={handleLoginSuccess} />;
+        return <Login />;
     }
 
 
@@ -317,7 +336,7 @@ const App = () => {
                 </nav>
     
                 <div className="d-flex align-items-center gap-4">
-                    <span className="text-secondary small">Szia, <strong>{user?.name}</strong>!</span>
+                    <span className="text-secondary small">Szia, <strong>{user?.displayName}</strong>!</span>
                     <button
                         onClick={handleLogout}
                         className="btn btn-light"
@@ -357,7 +376,7 @@ const App = () => {
                     >
                         <div className="card-body">
                             <div className="d-flex justify-content-between align-items-center mb-3">
-                                <div className="d-flex align-items-baseline gap-2">
+                                <div className="d-flex flex-wrap align-items-baseline gap-2">
                                     <h2 className="h5 mb-0">{category.name.hu} ({category.name.en})</h2>
                                     <span className="small text-secondary text-nowrap">{category.items.length} tétel</span>
                                 </div>

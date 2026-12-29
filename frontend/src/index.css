@@ -67,6 +67,7 @@ section.card {
     font-weight: 600;
 }
 
+.login-loading,
 .login-card {
     max-width: 400px;
 }
