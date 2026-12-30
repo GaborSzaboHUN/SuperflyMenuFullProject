@@ -10,7 +10,6 @@ import { db } from "./firebase";
 
 const App = () => {
     const [user, setUser] = useState(null);
-    const [token, setToken] = useState(null); // the Google token (the "wristband") - sent to the backend
     const [isAdmin, setIsAdmin] = useState(false);
     const [categories, setCategories] = useState([]);
     const [loading, setLoading] = useState(false);
@@ -28,8 +27,6 @@ const App = () => {
     const fetchMenu = async () => {
         setLoading(true);
         try {
-            //const response = await fetch("http://localhost:5050/api/menu");
-            //const data = await response.json();
             const snapshot = await getDoc(doc(db, "menus", "skylounge"));
             const data = snapshot.data();
             setCategories(data.categories || []);
@@ -42,28 +39,11 @@ const App = () => {
 
 
 
-    // - - - - - - SEND A PROTECTED (ADMIN) REQUEST TO THE BACKEND, WITH THE TOKEN
-
-    const sendAdminRequest = async (method, path, body) => {
-        const response = await fetch(`http://localhost:5050${path}`, {
-            method: method,
-            headers: {
-                "Content-Type": "application/json",   // "the body is JSON"
-                "Authorization": `Bearer ${token}`,   // "here is my wristband"
-            },
-            body: body ? JSON.stringify(body) : undefined,
-        });
-
-        const data = await response.json();
-
-        // response.ok is true for status 200-299, false for e.g. 401, 403, 404
-        if (!response.ok) {
-            throw new Error(data.message);
-        }
-
-        return data;
+    // - - - - - - SAVE THE WHOLE MENU TO FIRESTORE
+    const saveMenu = async (newCategories) => {
+        await setDoc(doc(db, "menus", "skylounge"), { categories: newCategories });
+        setCategories(newCategories);
     };
-
 
 
     // - - - - - - WHEN THE ADMIN LOGGED IN, FETCH THE MENU FROM BACKEND
@@ -96,7 +76,6 @@ const App = () => {
     const handleLogout = async () => {
         await signOut(auth);
         setCategories([]);
-        setToken(null);
         setEditingItemId(null);
         setDraft(null);
         setMessages([]);
@@ -161,18 +140,22 @@ const App = () => {
         if(!validateProductData(draft)) return;
 
         try {
-            await sendAdminRequest(
-                "PATCH",
-                `/api/categories/${categoryId}/items/${draft.id}`,
-                draft
+            const newCategories = categories.map((category) =>
+                category.id !== categoryId
+                    ? category
+                    : {
+                        ...category,
+                        items: category.items.map((i) => (i.id === draft.id ? draft : i)),
+                    }
             );
+            
+            await saveMenu(newCategories);
     
             showMessage(`${draft.name.hu} mentve.`);
             endEditing();
-            fetchMenu();
         } catch (error) {
             console.error("Hiba a mentés során:", error.message);
-            alert("Nem sikerült menteni. Ha régen jelentkeztél be, lépj ki és be újra.");
+            alert("Nem sikerült menteni. Ellenőrizd az internetkapcsolatot, és próbáld újra.");
         }
     }
 
@@ -203,12 +186,18 @@ const App = () => {
 
     const handleToggleVisible = async (categoryId, item) => {
         try {
-            await sendAdminRequest(
-                "PATCH",
-                `/api/categories/${categoryId}/items/${item.id}`,
-                { visible: !item.visible }
-            )
-            fetchMenu();
+            const newCategories = categories.map((category) =>
+                category.id !== categoryId
+                    ? category
+                    : {
+                        ...category,
+                        items: category.items.map((i) =>
+                            i.id === item.id ? { ...i, visible: !i.visible } : i
+                        ),
+                    }
+            );
+            
+            await saveMenu(newCategories);
             endEditing();
             
             showMessage(item.visible 
@@ -218,7 +207,7 @@ const App = () => {
 
         } catch (error) {
             console.error("Hiba a láthatóság váltásakor:", error.message);
-            alert("Nem sikerült váltani a láthatóságot. Ha régen jelentkeztél be, lépj ki és be újra.");
+            alert("Nem sikerült váltani a láthatóságot. Ellenőrizd az internetkapcsolatot, és próbáld újra.");
         }
     }
 
@@ -236,17 +225,21 @@ const App = () => {
 
             endEditing();
             
-            await sendAdminRequest(
-                "DELETE",
-                `/api/categories/${categoryId}/items/${item.id}`
-            )
-
-            fetchMenu();
+            const newCategories = categories.map((category) =>
+                category.id !== categoryId
+                    ? category
+                    : {
+                        ...category,
+                        items: category.items.filter((i) => i.id !== item.id),
+                    }
+            );
+            
+            await saveMenu(newCategories);
             showMessage(`${item.name.hu} törölve.`)
             
         } catch (error) {
             console.error("Hiba a tétel törlésekor:", error.message);
-            alert("Nem sikerült törölni a tételt. Ha régen jelentkeztél be, lépj ki és be újra.");
+            alert("Nem sikerült törölni a tételt. Ellenőrizd az internetkapcsolatot, és próbáld újra.");
         }
     }
 
@@ -258,19 +251,22 @@ const App = () => {
         if (!validateProductData(newItem)) return;
 
         try {
-            await sendAdminRequest(
-                "POST",
-                `/api/categories/${categoryId}/items`,
-                newItem
-            )
-            fetchMenu();
+            const itemWithId = { ...newItem, id: `${categoryId}-${Date.now()}` };
+
+            const newCategories = categories.map((category) =>
+                category.id !== categoryId
+                    ? category
+                    : { ...category, items: [...category.items, itemWithId] }
+            );
+            
+            await saveMenu(newCategories);
             setAddingCategoryId(null);
 
             showMessage(`${newItem.name.hu} hozzáadva.`);
 
         } catch (error) {
             console.error("Hiba az új tétel hozzáadásakor:", error.message);
-            alert("Nem sikerült hozzáadni az új tételt. Ha régen jelentkeztél be, lépj ki és be újra.");
+            alert("Nem sikerült hozzáadni az új tételt. Ellenőrizd az internetkapcsolatot, és próbáld újra.");
         }
     }
 
