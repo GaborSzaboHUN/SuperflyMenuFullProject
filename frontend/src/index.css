@@ -77,6 +77,15 @@ section.card {
     aspect-ratio: 1;
 }
 
+.skeleton-field {
+    height: 2.375rem;
+}
+
+.skeleton-button {
+    min-width: 2.625rem;
+    height: 2.375rem;
+}
+
 @media (max-width: 991.98px) {
     section.card {
         scroll-margin-top: 7.5rem;

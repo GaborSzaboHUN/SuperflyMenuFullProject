@@ -4,9 +4,12 @@ import { auth } from "./firebase";
 import Login, { ADMIN_EMAILS } from "./Login";
 import MenuItem from "./MenuItem";
 import NewItemForm from "./NewItemForm";
+import MenuSkeleton from "./MenuSkeleton";
 
 import { doc, setDoc, getDoc } from "firebase/firestore";
 import { db } from "./firebase";
+
+const MIN_SKELETON_TIME = 300;
 
 const App = () => {
     const [user, setUser] = useState(null);
@@ -26,6 +29,8 @@ const App = () => {
 
     const fetchMenu = async () => {
         setLoading(true);
+        const startTime = Date.now();
+
         try {
             const snapshot = await getDoc(doc(db, "menus", "skylounge"));
             const data = snapshot.data();
@@ -33,7 +38,14 @@ const App = () => {
         } catch (error) {
             console.error("Hiba a menü betöltésekor:", error);
         } finally {
-            setLoading(false);
+            const elapsedTime = Date.now() - startTime;
+            const remaining = MIN_SKELETON_TIME - elapsedTime;
+
+            if (remaining > 0) {
+                setTimeout(() => setLoading(false), remaining);
+            } else {
+                setLoading(false);
+            }
         }
     };
 
@@ -295,7 +307,13 @@ const App = () => {
     // - - - - - - RENDERING THE LOGIN COMPONENT IF NOT ADMIN
 
     if (authLoading) {
-        return <p className="text-center mt-5 alert alert-info container-md px-4" role="alert">Betöltés...</p>;
+        return (
+            <main className="min-vh-100 d-flex justify-content-center align-items-center bg-body-tertiary">
+                <div className="spinner-border text-primary" role="status">
+                    <span className="visually-hidden">Betöltés...</span>
+                </div>
+            </main>
+        );
     }
 
     if (!isAdmin) {
@@ -361,7 +379,7 @@ const App = () => {
                     
 
                 {/* - - - - - - LOADING */}
-                {loading && <p>Betöltés...</p>}
+                {loading && <MenuSkeleton />}
 
                 {/* - - - - - - CATEGORIES AND ITEMS LIST */}
                 {!loading && categories.map((category) => (
